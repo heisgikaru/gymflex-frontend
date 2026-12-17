@@ -1,16 +1,65 @@
-# React + Vite
+# GymFlex Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Client interface for **GymFlex**, a location-based gym discovery and flexible day-pass booking platform.
 
-Currently, two official plugins are available:
+* **Backend Repository:** [heisgikaru/gymflex-backend](https://github.com/heisgikaru/gymflex-backend)
+* **Default Branch:** `main`
+* **Course / Project:** APT 4900A (United States International University–Africa)
+* **Lecturer:** Prof. Stanley Githinji
+* **SDG Alignment:** SDG 3 (Good Health and Well-Being) & SDG 9 (Industry, Innovation, and Infrastructure)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Tech Stack
 
-## React Compiler
+* **UI:** React
+* **Mapping:** Leaflet.js
+* **Payments:** Paystack Inline API
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Features
 
-## Expanding the Oxlint configuration
+* Interactive map-based gym discovery using Leaflet.js
+* Flexible day-pass booking flow integrated with Paystack Inline checkout
+* End-to-end connection to the GymFlex Express/MongoDB backend for live gym data, bookings, and approval status
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Prerequisites
+
+* Node.js installed locally
+* Running instance of [gymflex-backend](https://github.com/heisgikaru/gymflex-backend) on `http://localhost:5000`
+
+## Local Setup
+
+1. **Clone the repository**
+   ```bash
+   git clone [https://github.com/heisgikaru/gymflex-frontend.git](https://github.com/heisgikaru/gymflex-frontend.git)
+   cd gymflex-frontend
+   ```
+
+2. **Install dependencies**
+   ```bash
+   npm install
+   ```
+
+3. **Configure environment variables (if used)**
+   Create a local `.env` file matching the variable names referenced in `src/` (only place **public** values such as your API base URL or Paystack public test key `pk_test_...` in frontend config—never place `sk_...` secret keys in the frontend).
+
+4. **Start the development server**
+   ```bash
+   npm run dev
+   ```
+   *(If your `package.json` uses a `start` script instead of `dev`, run `npm start`.)*
+
+   By default, the app runs on `http://localhost:3000`, which is pre-authorized in the backend CORS allowlist.
+
+## Build for Production
+
+```bash
+npm run build
+```
+
+## Security Notes
+
+* `node_modules/`, `.env`, `dist/`, and `build/` are excluded via `.gitignore`.
+* Only public Paystack keys (`pk_test_...`) belong in client-side code; all secret keys stay on the backend.
+
+## Author
+
+Mark Waweru Gikaru ([@heisgikaru](https://github.com/heisgikaru))
